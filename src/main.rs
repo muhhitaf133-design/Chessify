@@ -1,5 +1,6 @@
 mod bots;
 mod chess;
+mod coach;
 mod engine;
 mod music;
 mod puzzles;
@@ -23,6 +24,7 @@ use tower_http::services::ServeDir;
 pub struct App {
     pub engine: Engine,
     pub rooms: rooms::Rooms,
+    pub queue: rooms::MatchQueue,
     pub puzzles: Vec<puzzles::Puzzle>,
     pub music_dir: PathBuf,
     pub upload_password: String,
@@ -55,6 +57,7 @@ async fn main() {
     let app = Arc::new(App {
         engine: Engine::new(candidates, workers, hash).await,
         rooms: Default::default(),
+        queue: Default::default(),
         puzzles: puzzles::load(&PathBuf::from("data/puzzles.json")),
         music_dir: music_dir.clone(),
         upload_password: var("UPLOAD_PASSWORD", ""),
@@ -71,6 +74,7 @@ async fn main() {
     let router = Router::new()
         .route("/", asset!("index.html", "text/html; charset=utf-8"))
         .route("/app.js", asset!("app.js", "text/javascript; charset=utf-8"))
+        .route("/icons.js", asset!("icons.js", "text/javascript; charset=utf-8"))
         .route("/board.js", asset!("board.js", "text/javascript; charset=utf-8"))
         .route("/player.js", asset!("player.js", "text/javascript; charset=utf-8"))
         .route("/style.css", asset!("style.css", "text/css; charset=utf-8"))
@@ -78,12 +82,15 @@ async fn main() {
         .route("/manifest.json", asset!("manifest.json", "application/manifest+json"))
         .route("/api/info", get(info))
         .route("/api/rooms", post(rooms::create))
+        .route("/ws/matchmaking", get(rooms::matchmaking_ws))
         .route("/ws/{id}", get(rooms::ws))
         .route("/api/puzzles", get(puzzles::list))
         .route("/api/puzzles/{id}", get(puzzles::get).post(puzzles::attempt))
         .route("/api/position", post(position))
         .route("/api/pgn", post(pgn))
         .route("/api/eval", post(evaluate))
+        .route("/api/coach", post(coach::coach_api))
+        .route("/api/coach/drills", get(coach::drills))
         .route("/api/music/library", get(music::library))
         .merge(ytmusic::routes())
         .route("/api/music/upload", post(music::upload).layer(DefaultBodyLimit::max(music::MAX_UPLOAD + 4096)))
@@ -113,13 +120,23 @@ async fn main() {
 }
 
 async fn info(State(app): State<Arc<App>>) -> Json<Value> {
-    Json(json!({"bots": bots::BOTS, "stockfish": app.engine.has_stockfish(), "publicUrl": app.public_url}))
+    let active_rooms = app.rooms.lock().await.len();
+    let queued = app.queue.lock().await.len();
+    Json(json!({
+        "bots": bots::BOTS,
+        "stockfish": app.engine.has_stockfish(),
+        "publicUrl": app.public_url,
+        "activeRooms": active_rooms,
+        "queuedPlayers": queued,
+        "puzzleCount": app.puzzles.len(),
+    }))
 }
 
 #[derive(Deserialize)]
 struct PosReq {
     #[serde(default)] fen: String,
     #[serde(default)] uci: String,
+    #[serde(default)] ucis: Vec<String>,
     #[serde(default)] movetime: u64,
     #[serde(default)] lines: u32,
 }
@@ -167,11 +184,13 @@ async fn pgn(Json(r): Json<PgnReq>) -> Result<Json<Value>, (StatusCode, String)>
 /// Evaluasi satu posisi. Skor selalu dari sudut pandang Putih.
 async fn evaluate(State(app): State<Arc<App>>, Json(r): Json<PosReq>) -> Result<Json<Value>, (StatusCode, String)> {
     let p = parse_fen(&r.fen)?;
+    let opening = coach::detect_opening(&r.ucis);
+    let in_book = coach::is_book_prefix(&r.ucis);
     if p.is_game_over() {
         let cp = if p.is_checkmate() { if p.turn() == Color::White { -10000 } else { 10000 } } else { 0 };
-        return Ok(Json(json!({"cp": cp, "mate": null, "best": null, "lines": [], "over": true})));
+        return Ok(Json(json!({"cp": cp, "mate": null, "best": null, "bestSan": null, "lines": [], "over": true, "opening": opening, "inBook": in_book})));
     }
-    let opts = Opts { movetime: r.movetime.clamp(50, 2000), multipv: r.lines.clamp(1, 3), ..Default::default() };
+    let opts = Opts { movetime: r.movetime.clamp(50, 3000), multipv: r.lines.clamp(1, 3), ..Default::default() };
     let lines = app.engine.search(&p, opts).await.ok_or((StatusCode::SERVICE_UNAVAILABLE, "Engine sibuk".to_string()))?;
     let sign = if p.turn() == Color::White { 1 } else { -1 };
     let out: Vec<Value> = lines.iter().map(|l| {
@@ -180,5 +199,15 @@ async fn evaluate(State(app): State<Arc<App>>, Json(r): Json<PosReq>) -> Result<
         json!({"cp": l.cp.map(|c| c * sign), "mate": l.mate.map(|m| m * sign), "depth": l.depth, "uci": l.pv.first(), "san": san})
     }).collect();
     let first = out.first().cloned().unwrap_or_default();
-    Ok(Json(json!({"cp": first["cp"], "mate": first["mate"], "best": first["uci"], "lines": out, "over": false})))
+    let best_san = first["san"].as_array().and_then(|a| a.first()).and_then(|v| v.as_str());
+    Ok(Json(json!({
+        "cp": first["cp"],
+        "mate": first["mate"],
+        "best": first["uci"],
+        "bestSan": best_san,
+        "lines": out,
+        "over": false,
+        "opening": opening,
+        "inBook": in_book,
+    })))
 }

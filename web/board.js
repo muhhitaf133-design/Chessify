@@ -1,20 +1,25 @@
 'use strict';
-/* Bidak rancangan sendiri (SVG), papan interaktif, dan suara sintetis. */
+/* Bidak Staunton vektor rancangan sendiri (SVG), papan interaktif, badge klasifikasi Chess.com, dan audio sintetis. */
 const SHAPES = {
-  p: '<circle cx="50" cy="31" r="13"/><path d="M38 45h24l-3 6c2 13 8 17 11 25H30c3-8 9-12 11-25z"/>',
-  r: '<path d="M27 18h11v8h7v-8h10v8h7v-8h11v20l-9 6 3 32H33l3-32-9-6z"/><path class="ln" d="M36 44h28"/>',
-  n: '<path d="M31 77c0-13 17-17 17-29l-12 4-9 9-9-9c2-11 10-24 19-30l2-12 9 9c17 0 29 13 29 31 0 13-5 17-4 27z"/><circle class="eye" cx="40" cy="33" r="3.5"/><path class="ln" d="M57 26c9 6 13 17 8 32"/>',
-  b: '<circle cx="50" cy="13" r="6"/><path d="M50 19c13 9 20 19 20 30 0 9-6 14-10 17l4 11H36l4-11c-4-3-10-8-10-17 0-11 7-21 20-30z"/><path class="ln" d="M57 31 45 47M39 66h22"/>',
-  q: '<path d="M19 30l15 18 3-27 13 26 13-26 3 27 15-18-11 47H30z"/><circle cx="19" cy="27" r="6"/><circle cx="37" cy="18" r="6"/><circle cx="63" cy="18" r="6"/><circle cx="81" cy="27" r="6"/><circle cx="50" cy="15" r="6"/><path class="ln" d="M31 66h38"/>',
-  k: '<path d="M45 6h10v8h8v9h-8v10H45V23h-8v-9h8z"/><path d="M50 33c7-10 30-8 30 10 0 12-11 17-12 34H32C31 60 20 55 20 43c0-18 23-20 30-10z"/><path class="ln" d="M50 36v27M32 66h36"/>'
+  p: '<circle cx="50" cy="29" r="11.5"/><path d="M40 41c4-2 16-2 20 0l-3 5c3 11 9 16 12 29H31c3-13 9-18 12-29z"/><path class="hi" d="M43 44h14"/>',
+  r: '<path d="M27 17h10v8h7v-8h12v8h7v-8h10v16l-8 6 2 36H33l2-36-8-6z"/><path class="ln" d="M35 39h30M33 70h34"/>',
+  n: '<path d="M31 75c1-13 15-18 16-29l-11 4-9 8-8-8c2-11 9-23 18-29l2-10 9 7c17 0 28 13 28 31 0 11-4 17-3 26z"/><circle class="eye" cx="39" cy="31" r="3"/><path class="ln" d="M56 24c8 6 12 16 8 30"/>',
+  b: '<circle cx="50" cy="13" r="5.5"/><path d="M50 19c12 8 19 18 19 29 0 8-5 13-9 16l3 11H37l3-11c-4-3-9-8-9-16 0-11 7-21 19-29z"/><path class="ln" d="M56 30L44 46M45 33l10 10M39 65h22"/>',
+  q: '<path d="M18 30l14 17 4-25 14 23 14-23 4 25 14-17-10 45H28z"/><circle cx="18" cy="26" r="5"/><circle cx="36" cy="18" r="5"/><circle cx="50" cy="14" r="5.5"/><circle cx="64" cy="18" r="5"/><circle cx="82" cy="26" r="5"/><path class="ln" d="M30 65h40"/>',
+  k: '<path d="M46 7h8v7h7v8h-7v9h-8v-9h-7v-8h7z"/><path d="M50 31c8-9 29-7 29 11 0 11-9 17-11 33H32c-2-16-11-22-11-33 0-18 21-20 29-11z"/><path class="ln" d="M50 34v28M33 65h34"/>'
 };
+
 function pieceSVG(ch) {
   const white = ch === ch.toUpperCase();
-  const fill = white ? '#f7efe2' : '#1b1533', edge = white ? '#4a2f20' : '#b9a4ff', det = white ? '#8a5a3b' : '#9b7bff';
+  const fill = white ? '#f8f6f0' : '#2c2a27';
+  const shade = white ? '#dfd9cc' : '#1b1a18';
+  const edge = white ? '#24221f' : '#141311';
+  const det = white ? '#625b50' : '#a8a298';
   const body = SHAPES[ch.toLowerCase()]
-    .replace(/class="ln"/g, `fill="none" stroke="${det}" stroke-width="4" stroke-linecap="round"`)
+    .replace(/class="ln"/g, `fill="none" stroke="${det}" stroke-width="3.2" stroke-linecap="round"`)
+    .replace(/class="hi"/g, `fill="none" stroke="${det}" stroke-width="2.6" stroke-linecap="round"`)
     .replace(/class="eye"/g, `fill="${det}" stroke="none"`);
-  return `<svg viewBox="0 0 100 100"><g fill="${fill}" stroke="${edge}" stroke-width="3" stroke-linejoin="round">${body}<path d="M27 77h46l4 6v9H23v-9z"/></g></svg>`;
+  return `<svg viewBox="0 0 100 100"><g stroke="${edge}" stroke-width="3.2" stroke-linejoin="round"><g fill="${fill}">${body}</g><path d="M27 75h46l4 6v9H23v-9z" fill="${shade}"/><path d="M27 75h46" stroke="${det}" stroke-width="2.4" fill="none"/></g></svg>`;
 }
 
 const Sound = (() => {
@@ -37,18 +42,17 @@ const Sound = (() => {
     src.connect(f).connect(g).connect(c.destination); src.start(c.currentTime + t);
   }
   const fx = {
-    move() { knock(0, 900, 1.6, .08); tone(180, 0, .09, .25, 'sine', 90); },
-    capture() { knock(0, 2400, 1.8, .09); knock(.045, 700, 2.4, .14); tone(140, .04, .18, .4, 'triangle', 50); },
-    castle() { fx.move(); knock(.13, 900, 1.6, .08); },
-    check() { fx.move(); tone(660, .08, .14, .18, 'square'); tone(880, .2, .2, .15, 'square'); },
-    end() { [392, 494, 587, 784].forEach((f, i) => tone(f, i * .11, .5, .14, 'triangle')); },
-    good() { tone(660, 0, .12, .18); tone(990, .1, .25, .18); },
-    bad() { tone(200, 0, .25, .2, 'sawtooth', 110); }
+    move() { knock(0, 900, 1.5, .08); tone(180, 0, .09, .22, 'sine', 90); },
+    capture() { knock(0, 2400, 1.7, .09); knock(.045, 700, 2.2, .14); tone(140, .04, .18, .35, 'triangle', 50); },
+    castle() { fx.move(); knock(.13, 900, 1.5, .08); },
+    check() { fx.move(); tone(660, .08, .14, .16, 'square'); tone(880, .2, .2, .13, 'square'); },
+    end() { [392, 494, 587, 784].forEach((f, i) => tone(f, i * .11, .5, .13, 'triangle')); },
+    good() { tone(660, 0, .12, .16); tone(990, .1, .25, .16); },
+    bad() { tone(200, 0, .25, .18, 'sawtooth', 110); }
   };
   const count = fen => fen.split(' ')[0].replace(/[^a-z]/gi, '').length;
   return {
     play(n) { if (on) try { fx[n](); } catch {} },
-    /** Pilih suara dari perubahan posisi. */
     forMove(before, after, check, san) {
       this.play(check ? 'check' : before && count(after) < count(before) ? 'capture' : san && san.startsWith('O-O') ? 'castle' : 'move');
     },
@@ -66,7 +70,8 @@ class Board {
     this.sqs = document.createElement('div'); this.sqs.className = 'sqs';
     this.svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     this.svg.setAttribute('class', 'arrows'); this.svg.setAttribute('viewBox', '0 0 8 8');
-    el.append(this.sqs, this.svg);
+    this.badgeLayer = document.createElement('div'); this.badgeLayer.className = 'board-badges';
+    el.append(this.sqs, this.svg, this.badgeLayer);
     el.addEventListener('pointerdown', e => this.down(e));
     el.addEventListener('pointermove', e => this.drag(e));
     el.addEventListener('pointerup', e => this.up(e));
@@ -88,6 +93,21 @@ class Board {
     });
     return map;
   }
+  static material(fen) {
+    const start = { p: 8, n: 2, b: 2, r: 2, q: 1, P: 8, N: 2, B: 2, R: 2, Q: 1 };
+    const val = { p: 1, n: 3, b: 3, r: 5, q: 9 };
+    const cur = { p: 0, n: 0, b: 0, r: 0, q: 0, P: 0, N: 0, B: 0, R: 0, Q: 0 };
+    for (const c of fen.split(' ')[0]) if (c in cur) cur[c]++;
+    const capW = [], capB = [];
+    let ptsW = 0, ptsB = 0;
+    for (const k of ['q', 'r', 'b', 'n', 'p']) {
+      for (let i = 0; i < Math.max(0, start[k] - cur[k]); i++) capW.push(k); // putih memakan hitam
+      for (let i = 0; i < Math.max(0, start[k.toUpperCase()] - cur[k.toUpperCase()]); i++) capB.push(k.toUpperCase()); // hitam memakan putih
+      ptsW += cur[k.toUpperCase()] * val[k];
+      ptsB += cur[k] * val[k];
+    }
+    return { capW, capB, diffW: ptsW - ptsB };
+  }
   set(state) {
     this.state = { legal: [], ...state };
     this.sel = null;
@@ -98,7 +118,6 @@ class Board {
   place(node, sq) { const [x, y] = this.xy(sq); node.style.transform = `translate(${x * 100}%,${y * 100}%)`; }
   draw() {
     const want = Board.parse(this.state.fen), last = this.state.last;
-    // Geser elemen bidak yang berpindah agar beranimasi.
     if (last) {
       const a = last.slice(0, 2), b = last.slice(2, 4), n = this.pieces.get(a);
       if (n && !want.has(a) && want.has(b)) { this.pieces.get(b)?.remove(); this.pieces.delete(a); this.pieces.set(b, n); }
@@ -110,7 +129,7 @@ class Board {
       if (n.dataset.p !== ch) { n.dataset.p = ch; n.innerHTML = pieceSVG(ch); }
       n.classList.remove('drag'); this.place(n, sq);
     }
-    this.paint(); this.arrows();
+    this.paint(); this.arrows(); this.badges();
   }
   paint() {
     const { legal, last, check, hint } = this.state;
@@ -129,11 +148,21 @@ class Board {
     this.sqs.replaceChildren(frag);
   }
   arrows() {
-    const a = this.state.arrow;
-    if (!a) { this.svg.innerHTML = ''; return; }
-    const [x1, y1] = this.xy(a.slice(0, 2)).map(v => v + .5), [x2, y2] = this.xy(a.slice(2, 4)).map(v => v + .5);
-    const ang = Math.atan2(y2 - y1, x2 - x1), c = Math.cos(ang), s = Math.sin(ang), bx = x2 - c * .42, by = y2 - s * .42;
-    this.svg.innerHTML = `<g fill="#59d98e" stroke="#59d98e" opacity=".8"><line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" stroke-width=".16"/><path stroke="none" d="M${x2} ${y2}L${bx - s * .25} ${by + c * .25}L${bx + s * .25} ${by - c * .25}z"/></g>`;
+    const list = [];
+    if (this.state.arrow) list.push([this.state.arrow, '#81b64c', 0.85]);
+    if (this.state.threatArrow) list.push([this.state.threatArrow, '#e5a93c', 0.82]);
+    if (!list.length) { this.svg.innerHTML = ''; return; }
+    this.svg.innerHTML = list.map(([a, col, op]) => {
+      const [x1, y1] = this.xy(a.slice(0, 2)).map(v => v + .5), [x2, y2] = this.xy(a.slice(2, 4)).map(v => v + .5);
+      const ang = Math.atan2(y2 - y1, x2 - x1), c = Math.cos(ang), s = Math.sin(ang), bx = x2 - c * .42, by = y2 - s * .42;
+      return `<g fill="${col}" stroke="${col}" opacity="${op}"><line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" stroke-width=".17" stroke-linecap="round"/><path stroke="none" d="M${x2} ${y2}L${bx - s * .25} ${by + c * .25}L${bx + s * .25} ${by - c * .25}z"/></g>`;
+    }).join('');
+  }
+  badges() {
+    const b = this.state.badge;
+    if (!b || !b.sq || !b.kind || typeof Icons === 'undefined') { this.badgeLayer.innerHTML = ''; return; }
+    const [x, y] = this.xy(b.sq);
+    this.badgeLayer.innerHTML = `<div class="sq-badge" style="left:${(x + 1) * 12.5}%;top:${y * 12.5}%">${Icons.badgeHTML(b.kind, 22)}</div>`;
   }
   down(e) {
     if (this.el.querySelector('.promo')) return;
@@ -161,7 +190,6 @@ class Board {
   cancel() { if (this.dragging) { this.dragging.classList.remove('drag'); this.place(this.dragging, this.sel); this.dragging = null; } }
   tryMove(from, to) {
     const opts = this.state.legal.filter(m => m.startsWith(from + to));
-    // Rokade: izinkan juga menjatuhkan raja di atas bentengnya.
     if (!opts.length) {
       const alt = { e1h1: 'e1g1', e1a1: 'e1c1', e8h8: 'e8g8', e8a8: 'e8c8' }[from + to];
       if (alt && this.state.legal.includes(alt) && /k/i.test(this.pieces.get(from)?.dataset.p)) { this.commit(alt); return true; }

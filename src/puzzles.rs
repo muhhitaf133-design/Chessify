@@ -45,12 +45,18 @@ fn view(p: &Puzzle, ply: usize) -> Option<Value> {
     let mut pos = chess::from_fen(&p.fen)?;
     let solver = chess::side(pos.turn());
     let mut last = None;
+    let mut sans = Vec::new();
     for u in p.moves.iter().take(ply) {
-        pos.play_unchecked(chess::parse_uci(&pos, u)?);
+        let m = chess::parse_uci(&pos, u)?;
+        sans.push(chess::play(&mut pos, m));
         last = Some(u.clone());
     }
-    Some(json!({"id": p.id, "theme": p.theme, "rating": p.rating, "side": solver, "ply": ply,
-        "fen": chess::fen(&pos), "legal": chess::legal(&pos), "check": chess::check_square(&pos), "last": last}))
+    Some(json!({
+        "id": p.id, "theme": p.theme, "rating": p.rating, "side": solver,
+        "ply": ply, "totalMoves": p.moves.len(), "startFen": p.fen,
+        "fen": chess::fen(&pos), "legal": chess::legal(&pos),
+        "check": chess::check_square(&pos), "last": last, "sans": sans
+    }))
 }
 
 fn find<'a>(app: &'a App, id: &str) -> Result<&'a Puzzle, StatusCode> {
@@ -80,16 +86,16 @@ pub async fn attempt(
         pos.play_unchecked(chess::parse_uci(&pos, u).ok_or(StatusCode::INTERNAL_SERVER_ERROR)?);
     }
     let m = chess::parse_uci(&pos, &a.uci).ok_or(StatusCode::BAD_REQUEST)?;
-    pos.play_unchecked(m);
+    let san = chess::play(&mut pos, m);
     // Skakmat apa pun dianggap benar, walau berbeda dari solusi.
     let mated = pos.is_checkmate();
     if !mated && &a.uci != expected { return Ok(Json(json!({"correct": false}))); }
     let done = mated || a.ply + 1 >= p.moves.len();
     let next = if done {
-        json!({"fen": chess::fen(&pos), "check": chess::check_square(&pos), "last": a.uci, "legal": []})
+        json!({"fen": chess::fen(&pos), "check": chess::check_square(&pos), "last": a.uci, "legal": [], "san": san})
     } else {
         view(p, a.ply + 2).ok_or(StatusCode::INTERNAL_SERVER_ERROR)?
     };
     // Posisi antara (setelah langkah pemain, sebelum balasan) untuk animasi.
-    Ok(Json(json!({"correct": true, "done": done, "mid": {"fen": chess::fen(&pos), "check": chess::check_square(&pos), "last": a.uci}, "next": next})))
+    Ok(Json(json!({"correct": true, "done": done, "san": san, "mid": {"fen": chess::fen(&pos), "check": chess::check_square(&pos), "last": a.uci}, "next": next})))
 }

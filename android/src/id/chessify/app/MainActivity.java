@@ -34,11 +34,12 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         web = new WebView(this);
-        web.setBackgroundColor(Color.rgb(11, 10, 18));
+        web.setBackgroundColor(Color.rgb(48, 46, 43));
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
         web.setWebViewClient(new WebViewClient() {
             // Tanpa @Override: metode ini baru ada di API 24, sedangkan SDK build bisa lebih lama.
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
@@ -55,7 +56,7 @@ public class MainActivity extends Activity {
 
             @Override
             public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
-                if (request.isForMainFrame()) askServer("Server tidak bisa dihubungi. Pastikan server sudah Start, atau ganti alamatnya.");
+                if (request.isForMainFrame()) askServer("Server Pterodactyl belum merespons. Pastikan panel sudah Start, atau periksa alamatnya.");
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
@@ -93,6 +94,13 @@ public class MainActivity extends Activity {
                         if (!url.startsWith("http://") && !url.startsWith("https://")) url = "http://" + url;
                         getPreferences(MODE_PRIVATE).edit().putString("server", url).apply();
                         web.loadUrl(url);
+                    }
+                })
+                .setNeutralButton("Reset Default", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface d, int which) {
+                        getPreferences(MODE_PRIVATE).edit().putString("server", DEFAULT_SERVER).apply();
+                        web.loadUrl(DEFAULT_SERVER);
                     }
                 })
                 .setNegativeButton("Batal", null)

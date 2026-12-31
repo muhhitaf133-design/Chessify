@@ -1,5 +1,5 @@
-//! Ruang permainan: main bersama teman atau melawan bot, lewat WebSocket.
-use crate::{bots, chess, App};
+//! Ruang permainan & pencarian lawan otomatis (matchmaking), lewat WebSocket.
+use crate::{bots, chess, coach, App};
 use axum::{
     extract::{ws::{Message, WebSocket, WebSocketUpgrade}, Path, Query, State},
     http::StatusCode, response::Response, Json,
@@ -20,13 +20,26 @@ struct Seat {
     name: String,
 }
 
+pub struct WaitingPlayer {
+    pub id: u64,
+    pub name: String,
+    pub minutes: u64,
+    pub increment: u64,
+    pub color: String,
+    pub tx: Tx,
+}
+
+pub type MatchQueue = Mutex<Vec<WaitingPlayer>>;
+
 pub struct Room {
+    start_fen: Option<String>,
     pos: Chess,
     ucis: Vec<String>,
     sans: Vec<String>,
     hashes: Vec<u64>,
     seats: [Seat; 2], // 0 = putih, 1 = hitam
     bot: Option<(String, u32)>,
+    quick_match: bool,
     base_ms: u64,
     inc_ms: u64,
     clock: [u64; 2],
@@ -59,7 +72,7 @@ fn clean(s: &str, max: usize) -> String {
 
 impl Room {
     fn reset(&mut self) {
-        self.pos = Chess::default();
+        self.pos = self.start_fen.as_deref().and_then(chess::from_fen).unwrap_or_default();
         self.ucis.clear();
         self.sans.clear();
         self.hashes = vec![chess::hash(&self.pos)];
@@ -142,17 +155,22 @@ impl Room {
             && self.seats.iter().enumerate().all(|(i, s)| s.token.is_some() || (self.bot.is_some() && Some(i) != you));
         json!({
             "type": "state",
+            "startFen": self.start_fen,
             "fen": chess::fen(&self.pos),
             "turn": chess::side(self.pos.turn()),
             "moves": self.sans, "ucis": self.ucis,
+            "opening": if self.start_fen.is_none() { coach::detect_opening(&self.ucis) } else { None },
             "legal": if can_move { chess::legal(&self.pos) } else { vec![] },
             "check": chess::check_square(&self.pos),
             "result": self.result.as_ref().map(|r| json!({"score": r.0, "reason": r.1})),
             "clock": if self.base_ms > 0 { Some(self.remaining()) } else { None },
+            "baseMs": self.base_ms,
+            "incMs": self.inc_ms,
             "running": self.turn_since.is_some() && self.result.is_none(),
             "players": [player(0), player(1)],
             "you": you.map(|i| if i == 0 { "w" } else { "b" }),
             "bot": self.bot.as_ref().map(|b| &b.0),
+            "quick": self.quick_match,
             "drawOffer": self.draw_offer.map(|i| if i == 0 { "w" } else { "b" }),
             "rematch": self.rematch.map(|i| if i == 0 { "w" } else { "b" }),
         })
@@ -179,6 +197,7 @@ pub struct Create {
     #[serde(default)] increment: u64,
     #[serde(default)] bot: String,
     #[serde(default)] elo: u32,
+    #[serde(default)] fen: String,
 }
 
 pub async fn create(State(app): State<Arc<App>>, Json(c): Json<Create>) -> Result<Json<Value>, (StatusCode, String)> {
@@ -186,6 +205,12 @@ pub async fn create(State(app): State<Arc<App>>, Json(c): Json<Create>) -> Resul
     if rooms.len() >= app.max_rooms {
         return Err((StatusCode::SERVICE_UNAVAILABLE, "Server penuh, coba lagi nanti".into()));
     }
+    let start_fen = if c.fen.trim().is_empty() {
+        None
+    } else {
+        chess::from_fen(c.fen.trim()).ok_or((StatusCode::BAD_REQUEST, "FEN tidak valid".into()))?;
+        Some(c.fen.trim().to_string())
+    };
     let me = match c.color.as_str() {
         "w" => 0,
         "b" => 1,
@@ -199,8 +224,8 @@ pub async fn create(State(app): State<Arc<App>>, Json(c): Json<Create>) -> Resul
     };
     let base_ms = c.minutes.min(180) * 60_000;
     let mut room = Room {
-        pos: Chess::default(), ucis: vec![], sans: vec![], hashes: vec![],
-        seats: Default::default(), bot: bot.clone(), base_ms, inc_ms: c.increment.min(60) * 1000,
+        start_fen, pos: Chess::default(), ucis: vec![], sans: vec![], hashes: vec![],
+        seats: Default::default(), bot: bot.clone(), quick_match: false, base_ms, inc_ms: c.increment.min(60) * 1000,
         clock: [base_ms; 2], turn_since: None, result: None, draw_offer: None, rematch: None,
         conns: HashMap::new(), next_conn: 0, version: 0, thinking: false, touched: Instant::now(),
     };
@@ -375,3 +400,124 @@ pub async fn janitor(app: Arc<App>) {
         }
     }
 }
+
+#[derive(Deserialize)]
+pub struct MatchQuery {
+    #[serde(default)] name: String,
+    #[serde(default = "default_min")] minutes: u64,
+    #[serde(default)] increment: u64,
+    #[serde(default)] color: String,
+}
+
+fn default_min() -> u64 { 10 }
+
+pub async fn matchmaking_ws(
+    State(app): State<Arc<App>>, Query(q): Query<MatchQuery>, up: WebSocketUpgrade,
+) -> Response {
+    up.max_message_size(2048).on_upgrade(move |s| matchmaking_session(app, s, q))
+}
+
+fn compatible_color(a: &str, b: &str) -> bool {
+    !((a == "w" && b == "w") || (a == "b" && b == "b"))
+}
+
+fn compatible_time(a: (u64, u64), b: (u64, u64)) -> bool {
+    a.0 == 999 || b.0 == 999 || a == b
+}
+
+async fn matchmaking_session(app: Arc<App>, socket: WebSocket, q: MatchQuery) {
+    let (mut sink, mut stream) = socket.split();
+    let (tx, mut rx) = mpsc::channel::<String>(16);
+    let writer = tokio::spawn(async move {
+        while let Some(m) = rx.recv().await {
+            if sink.send(Message::Text(m.into())).await.is_err() { break; }
+        }
+    });
+
+    let my_name = {
+        let n = clean(&q.name, 20);
+        if n.is_empty() { "Pemain".into() } else { n }
+    };
+    let my_color = match q.color.as_str() { "w" | "b" => q.color.clone(), _ => "r".into() };
+    let my_id: u64 = rand::rng().random();
+    let mut matched_now = false;
+
+    {
+        let mut queue = app.queue.lock().await;
+        queue.retain(|w| !w.tx.is_closed());
+        let pos_idx = queue.iter().position(|w| {
+            compatible_time((w.minutes, w.increment), (q.minutes, q.increment))
+                && compatible_color(&w.color, &my_color)
+        });
+        if let Some(i) = pos_idx {
+            let opp = queue.remove(i);
+            let mut rooms = app.rooms.lock().await;
+            if rooms.len() < app.max_rooms {
+                let (mins, inc) = if q.minutes != 999 { (q.minutes, q.increment) }
+                    else if opp.minutes != 999 { (opp.minutes, opp.increment) }
+                    else { (10, 0) };
+                let base_ms = mins.min(180) * 60_000;
+                let inc_ms = inc.min(60) * 1000;
+                let opp_white = match (opp.color.as_str(), my_color.as_str()) {
+                    ("w", _) | (_, "b") => true,
+                    ("b", _) | (_, "w") => false,
+                    _ => rand::rng().random_bool(0.5),
+                };
+                let tk_opp = token(24);
+                let tk_me = token(24);
+                let mut room = Room {
+                    start_fen: None, pos: Chess::default(), ucis: vec![], sans: vec![], hashes: vec![],
+                    seats: Default::default(), bot: None, quick_match: true, base_ms, inc_ms,
+                    clock: [base_ms; 2], turn_since: None, result: None, draw_offer: None, rematch: None,
+                    conns: HashMap::new(), next_conn: 0, version: 0, thinking: false, touched: Instant::now(),
+                };
+                room.reset();
+                if opp_white {
+                    room.seats[0] = Seat { token: Some(tk_opp.clone()), name: opp.name.clone() };
+                    room.seats[1] = Seat { token: Some(tk_me.clone()), name: my_name.clone() };
+                } else {
+                    room.seats[0] = Seat { token: Some(tk_me.clone()), name: my_name.clone() };
+                    room.seats[1] = Seat { token: Some(tk_opp.clone()), name: opp.name.clone() };
+                }
+                let id = loop {
+                    let id = token(6);
+                    if !rooms.contains_key(&id) { break id; }
+                };
+                rooms.insert(id.clone(), Arc::new(Mutex::new(room)));
+                let _ = opp.tx.try_send(json!({
+                    "type": "matched", "roomId": id, "token": tk_opp,
+                    "side": if opp_white { "w" } else { "b" }, "opponent": my_name
+                }).to_string());
+                let _ = tx.try_send(json!({
+                    "type": "matched", "roomId": id, "token": tk_me,
+                    "side": if opp_white { "b" } else { "w" }, "opponent": opp.name
+                }).to_string());
+                matched_now = true;
+            } else {
+                queue.insert(i, opp);
+                let _ = tx.try_send(json!({"type": "error", "text": "Server penuh, coba lagi nanti"}).to_string());
+            }
+        }
+        if !matched_now {
+            queue.push(WaitingPlayer {
+                id: my_id, name: my_name, minutes: q.minutes, increment: q.increment,
+                color: my_color, tx: tx.clone(),
+            });
+            let _ = tx.try_send(json!({"type": "waiting", "queued": queue.len()}).to_string());
+        }
+    }
+
+    if !matched_now {
+        while let Some(Ok(msg)) = stream.next().await {
+            if let Message::Text(t) = msg {
+                if t.contains("cancel") { break; }
+            }
+        }
+        let mut queue = app.queue.lock().await;
+        queue.retain(|w| w.id != my_id);
+    } else {
+        tokio::time::sleep(std::time::Duration::from_millis(500)).await;
+    }
+    writer.abort();
+}
+
