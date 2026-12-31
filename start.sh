@@ -36,8 +36,11 @@ if ! engine_ok "$STOCKFISH_PATH" && ! engine_ok ./bin/stockfish && ! engine_ok "
 fi
 
 BIN=""
-if [ -x target/release/chessify ]; then BIN=target/release/chessify
-elif [ "$(uname -m)" = x86_64 ] && [ -f chessify-linux-x86_64 ]; then chmod +x chessify-linux-x86_64; BIN=./chessify-linux-x86_64
+if [ "$(uname -m)" = x86_64 ] && [ -f chessify-linux-x86_64 ] && { [ ! -x target/release/chessify ] || [ chessify-linux-x86_64 -nt target/release/chessify ]; }; then
+  chmod +x chessify-linux-x86_64
+  BIN=./chessify-linux-x86_64
+elif [ -x target/release/chessify ]; then
+  BIN=target/release/chessify
 elif command -v cargo >/dev/null; then
   echo "[build] mengompilasi dari sumber (beberapa menit, butuh RAM >= 1.5 GB)..."
   cargo build --release || exit 1

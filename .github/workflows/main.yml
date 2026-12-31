@@ -40,7 +40,7 @@ jobs:
         run: |
           mkdir -p paket/music
           cp target/x86_64-unknown-linux-gnu/release/chessify paket/chessify-linux-x86_64
-          cp start.sh config.env PANDUAN.md paket/
+          cp index.js start.sh config.env PANDUAN.md paket/
           cp -r pterodactyl paket/
           cp -r music/. paket/music/
 

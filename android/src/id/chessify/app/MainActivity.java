@@ -34,6 +34,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         web = new WebView(this);
+        web.clearCache(true);
         web.setBackgroundColor(Color.rgb(48, 46, 43));
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
