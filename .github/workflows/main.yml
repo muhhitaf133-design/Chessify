@@ -13,11 +13,16 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      # Boleh unggah chessify-source.zip saja ke repo; di sini diekstrak otomatis.
+      # Boleh unggah chessify-source*.zip saja ke repo; di sini diekstrak otomatis.
       - name: Ekstrak sumber bila masih berupa zip
         run: |
           if [ ! -f Cargo.toml ]; then
-            unzip -o chessify-source.zip -x '.github/*'
+            zipfile=$(find . -maxdepth 1 -type f -name 'chessify-source*.zip' | head -n 1)
+            if [ -z "$zipfile" ]; then
+              echo "Error: file chessify-source*.zip tidak ditemukan." >&2
+              exit 1
+            fi
+            unzip -o "$zipfile" -x '.github/*'
           fi
 
       - name: Pasang alat build
