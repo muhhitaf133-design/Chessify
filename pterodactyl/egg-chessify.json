@@ -1,0 +1,63 @@
+{
+  "_comment": "Egg Chessify",
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
+  "exported_at": "2026-12-31T10:00:00+08:00",
+  "name": "Chessify",
+  "author": "admin@chessify.local",
+  "description": "Catur online dengan Stockfish dan pemutar musik",
+  "features": null,
+  "docker_images": {
+    "Debian": "ghcr.io/parkervcp/yolks:debian",
+    "Rust (untuk build dari sumber)": "ghcr.io/parkervcp/yolks:rust_latest"
+  },
+  "file_denylist": [],
+  "startup": "bash ./start.sh",
+  "config": {
+    "files": "{}",
+    "startup": "{\"done\": \"Chessify siap\"}",
+    "logs": "{}",
+    "stop": "^C"
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/bash\n# Berkas aplikasi diunggah manual; Stockfish dipasang saat start pertama.\nmkdir -p /mnt/server/music /mnt/server/bin /mnt/server/data\necho \"Unggah chessify.zip ke File Manager, Unarchive, lalu Start.\"\n",
+      "container": "ghcr.io/parkervcp/installers:debian",
+      "entrypoint": "bash"
+    }
+  },
+  "variables": [
+    {
+      "name": "Kata sandi unggah lagu",
+      "description": "Kosong = unggah dari web dimatikan",
+      "env_variable": "UPLOAD_PASSWORD",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string|max:64",
+      "field_type": "text"
+    },
+    {
+      "name": "Jumlah proses engine",
+      "description": "1 proses per 1 core CPU",
+      "env_variable": "ENGINE_WORKERS",
+      "default_value": "1",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|integer|between:1,16",
+      "field_type": "text"
+    },
+    {
+      "name": "Hash engine (MB)",
+      "description": "Memori per proses engine",
+      "env_variable": "ENGINE_HASH",
+      "default_value": "32",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|integer|between:8,1024",
+      "field_type": "text"
+    }
+  ]
+}

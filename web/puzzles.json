@@ -1,0 +1,854 @@
+[
+{
+"id": "mate1-1",
+"fen": "rn3bk1/6pp/bpp5/5p2/P3p3/6PP/6RK/1rq5 b - - 1 37",
+"moves": [
+"c1h1"
+],
+"theme": "Mat dalam 1",
+"rating": 608
+},
+{
+"id": "mate1-2",
+"fen": "2bqkbnr/1p6/1Pn2p2/2p4p/R3P3/7P/2p1PPB1/1NB1K1R1 b k - 1 20",
+"moves": [
+"d8d1"
+],
+"theme": "Mat dalam 1",
+"rating": 616
+},
+{
+"id": "mate1-3",
+"fen": "r3k2r/p1pp1p2/b1n1p3/6p1/1P1PP3/2N1KPp1/PPqN2PP/R6R b kq - 1 18",
+"moves": [
+"c2d3"
+],
+"theme": "Mat dalam 1",
+"rating": 625
+},
+{
+"id": "mate1-4",
+"fen": "rn6/1p1bp1b1/p1p1k2N/3pPq2/3P1BB1/P1P3P1/1P3P2/RN1QK1R1 w Q - 1 20",
+"moves": [
+"g4f5"
+],
+"theme": "Mat dalam 1",
+"rating": 633
+},
+{
+"id": "mate1-5",
+"fen": "rn2kb1r/pQ2ppp1/2p2n2/8/P1p1bP2/R1N1PN2/1P1P4/2B1K1R1 w kq - 1 14",
+"moves": [
+"b7c8"
+],
+"theme": "Mat dalam 1",
+"rating": 641
+},
+{
+"id": "mate1-6",
+"fen": "6kr/3b3p/pppPr1pB/8/2BQN3/P6P/1P4P1/R5K1 w - - 2 30",
+"moves": [
+"d4g7"
+],
+"theme": "Mat dalam 1",
+"rating": 650
+},
+{
+"id": "mate1-7",
+"fen": "rn3rk1/1pp2ppp/2b1p3/p1P5/1bpP2Bq/2N1P1n1/PP3P2/1RBR2K1 b - - 1 17",
+"moves": [
+"h4h1"
+],
+"theme": "Mat dalam 1",
+"rating": 658
+},
+{
+"id": "mate1-8",
+"fen": "r3b3/5kpp/8/8/p7/3n1P2/4r1P1/5K2 b - - 1 39",
+"moves": [
+"e2e1"
+],
+"theme": "Mat dalam 1",
+"rating": 666
+},
+{
+"id": "mate1-9",
+"fen": "r1rk4/p4Q1p/3p4/bb3P2/2P1R1P1/7P/1P1N1Pn1/2B3K1 w - - 5 33",
+"moves": [
+"f7e7"
+],
+"theme": "Mat dalam 1",
+"rating": 675
+},
+{
+"id": "mate1-10",
+"fen": "4N2N/kp6/2P4B/n7/p3p3/2P3PP/Pb2b1r1/1K5R b - - 0 37",
+"moves": [
+"e2d3"
+],
+"theme": "Mat dalam 1",
+"rating": 683
+},
+{
+"id": "mate1-11",
+"fen": "8/n7/1Q3p2/3pk2p/7P/4P1R1/5PP1/1B3K2 w - - 0 48",
+"moves": [
+"f2f4"
+],
+"theme": "Mat dalam 1",
+"rating": 691
+},
+{
+"id": "mate1-12",
+"fen": "2b1k2r/r2p1ppp/2RPp3/1p1n4/P3n3/4P1PP/5P2/5RK1 w - - 3 30",
+"moves": [
+"c6c8"
+],
+"theme": "Mat dalam 1",
+"rating": 700
+},
+{
+"id": "mate1-13",
+"fen": "r2q2k1/6p1/2p2b2/pp2N3/8/2P4Q/PP2PP2/RNB1KB1R w KQ - 1 19",
+"moves": [
+"h3h8"
+],
+"theme": "Mat dalam 1",
+"rating": 708
+},
+{
+"id": "mate1-14",
+"fen": "r3k1r1/1p3p2/3pp2p/p2p1P1n/P2P3q/1P2QP1B/3B1P2/R4R1K b q - 1 23",
+"moves": [
+"h4h3"
+],
+"theme": "Mat dalam 1",
+"rating": 716
+},
+{
+"id": "mate1-15",
+"fen": "rn3k1r/pp3ppp/q1p1p3/8/3P4/2n1PN2/P2N1PPP/2R1K2R b - - 5 17",
+"moves": [
+"a6e2"
+],
+"theme": "Mat dalam 1",
+"rating": 725
+},
+{
+"id": "mate1-16",
+"fen": "2krr3/pp3pbp/q4np1/3p4/3p3n/1QP4P/PP3P1P/RNBB2KR b - - 5 19",
+"moves": [
+"e8e1"
+],
+"theme": "Mat dalam 1",
+"rating": 733
+},
+{
+"id": "mate1-17",
+"fen": "2b3n1/3k1pqp/8/P1b1pP1P/2P1P3/7K/5P2/1q6 b - - 1 45",
+"moves": [
+"b1h1"
+],
+"theme": "Mat dalam 1",
+"rating": 741
+},
+{
+"id": "mate1-18",
+"fen": "1k6/p3R1pp/p7/B7/3Rp3/P1P1P3/1KP1b1PP/5r2 w - - 17 31",
+"moves": [
+"d4d8"
+],
+"theme": "Mat dalam 1",
+"rating": 750
+},
+{
+"id": "mate1-19",
+"fen": "k2r4/1p3pQ1/1P4q1/p6p/8/P3Pp1P/5P1P/1R2KR2 b - - 0 37",
+"moves": [
+"g6b1"
+],
+"theme": "Mat dalam 1",
+"rating": 758
+},
+{
+"id": "mate1-20",
+"fen": "1r3r1k/1p4R1/4Np2/p2pp2p/P3p3/2P4P/RP1QK2B/8 w - - 0 30",
+"moves": [
+"d2h6"
+],
+"theme": "Mat dalam 1",
+"rating": 766
+},
+{
+"id": "mate1-21",
+"fen": "R7/8/p1PB2p1/4pkN1/7P/4P3/4B3/6K1 w - - 1 45",
+"moves": [
+"a8f8"
+],
+"theme": "Mat dalam 1",
+"rating": 775
+},
+{
+"id": "mate1-22",
+"fen": "1rb1kb1r/1p3p1p/p1p2n2/q1nppN1p/4P2N/3P3P/1PPB1PP1/2KR1B1R b k - 1 15",
+"moves": [
+"a5a1"
+],
+"theme": "Mat dalam 1",
+"rating": 783
+},
+{
+"id": "mate1-23",
+"fen": "2Q2b2/6pp/5nN1/1P2p1B1/3k4/3P4/1PP2P1P/R3K1R1 w Q - 3 27",
+"moves": [
+"c8c4"
+],
+"theme": "Mat dalam 1",
+"rating": 791
+},
+{
+"id": "mate1-24",
+"fen": "1k4r1/1pp2p2/p4n2/7r/P3R2P/5pPb/5q2/7K b - - 0 39",
+"moves": [
+"f2g2"
+],
+"theme": "Mat dalam 1",
+"rating": 800
+},
+{
+"id": "mate2-1",
+"fen": "r7/8/3p1k2/p6p/r5p1/5p2/8/6K1 b - - 1 43",
+"moves": [
+"g4g3",
+"g1f1",
+"a4a1"
+],
+"theme": "Mat dalam 2",
+"rating": 1108
+},
+{
+"id": "mate2-2",
+"fen": "r3k1r1/1pp2p1p/8/p2pn3/P7/R1P1P3/1PbB1Pq1/4KN2 b - - 7 24",
+"moves": [
+"e5d3",
+"e1e2",
+"g2f2"
+],
+"theme": "Mat dalam 2",
+"rating": 1116
+},
+{
+"id": "mate2-3",
+"fen": "r7/4kp2/1pP1p2p/p7/P1P3P1/r7/4K3/3r4 b - - 1 44",
+"moves": [
+"a8d8",
+"c6c7",
+"d8d2"
+],
+"theme": "Mat dalam 2",
+"rating": 1125
+},
+{
+"id": "mate2-4",
+"fen": "r1b2rk1/pp3ppp/2n1p3/8/nPN5/2Pq4/P2N1PPP/R1B1K2R b - - 1 16",
+"moves": [
+"a4c3",
+"c1b2",
+"d3e2"
+],
+"theme": "Mat dalam 2",
+"rating": 1133
+},
+{
+"id": "mate2-5",
+"fen": "1Q3r2/2Nb1k1P/4p3/3p2p1/1Pp3p1/2P5/2BP2K1/2B4R w - - 1 37",
+"moves": [
+"h1f1",
+"f7g7",
+"b8f8"
+],
+"theme": "Mat dalam 2",
+"rating": 1141
+},
+{
+"id": "mate2-6",
+"fen": "4k2r/5pp1/4p3/2N1P3/p4P1p/2r1BK1B/3q4/8 b k - 0 31",
+"moves": [
+"c3e3",
+"f3g4",
+"e3g3"
+],
+"theme": "Mat dalam 2",
+"rating": 1150
+},
+{
+"id": "mate2-7",
+"fen": "2b1k2r/p1p1pp2/2p4p/8/3b1P1P/3B4/4Kp2/r7 b k - 0 28",
+"moves": [
+"f2f1q",
+"e2d2",
+"f1d1"
+],
+"theme": "Mat dalam 2",
+"rating": 1158
+},
+{
+"id": "mate2-8",
+"fen": "5r1k/2RR4/r5p1/p3N3/P3PP1p/6P1/6KP/4B3 w - - 0 37",
+"moves": [
+"d7h7",
+"h8g8",
+"c7g7"
+],
+"theme": "Mat dalam 2",
+"rating": 1166
+},
+{
+"id": "mate2-9",
+"fen": "3r4/2pk1P2/1bn1R2p/p2p4/Q1pP4/P1N1P2B/RP1B1P1P/5K2 w - - 1 24",
+"moves": [
+"e6e8",
+"d7d6",
+"c3b5"
+],
+"theme": "Mat dalam 2",
+"rating": 1175
+},
+{
+"id": "mate2-10",
+"fen": "2kr4/4R3/p4pP1/3NnP2/5B2/2P3P1/PP3K2/3R4 w - - 1 31",
+"moves": [
+"d5b6",
+"c8b8",
+"d1d8"
+],
+"theme": "Mat dalam 2",
+"rating": 1183
+},
+{
+"id": "mate2-11",
+"fen": "r7/5Pk1/1p1q2p1/3n2P1/3p1N1Q/4P3/6K1/1B3R2 w - - 1 39",
+"moves": [
+"f4e6",
+"d6e6",
+"h4h6"
+],
+"theme": "Mat dalam 2",
+"rating": 1191
+},
+{
+"id": "mate2-12",
+"fen": "7k/8/p3N1pp/1p2p3/1P1pN2r/8/2Q2P1P/5R1K w - - 7 46",
+"moves": [
+"c2c8",
+"h8h7",
+"e4f6"
+],
+"theme": "Mat dalam 2",
+"rating": 1200
+},
+{
+"id": "mate2-13",
+"fen": "2k2b1R/1pp5/q3Pp2/1b3r2/8/2BP4/2PN2P1/1N2KB2 w - - 2 31",
+"moves": [
+"h8f8",
+"b5e8",
+"f8e8"
+],
+"theme": "Mat dalam 2",
+"rating": 1208
+},
+{
+"id": "mate2-14",
+"fen": "1r3Bk1/p3bp1p/2pq2p1/4N3/4R3/PpP3Pb/1R3P1P/6K1 b - - 0 25",
+"moves": [
+"d6d1",
+"e4e1",
+"d1e1"
+],
+"theme": "Mat dalam 2",
+"rating": 1216
+},
+{
+"id": "mate2-15",
+"fen": "r5k1/3B2p1/p7/2p4Q/P2PK3/2P3r1/8/8 w - - 1 36",
+"moves": [
+"d7e6",
+"g8f8",
+"h5f7"
+],
+"theme": "Mat dalam 2",
+"rating": 1225
+},
+{
+"id": "mate2-16",
+"fen": "8/k4p2/b5p1/7p/2pq4/5PKP/RP4P1/3r4 b - - 1 43",
+"moves": [
+"h5h4",
+"g3h2",
+"d4g1"
+],
+"theme": "Mat dalam 2",
+"rating": 1233
+},
+{
+"id": "mate2-17",
+"fen": "1r4k1/p1p5/K1p3p1/2Pp1b2/P2P3b/1r6/8/5r2 b - - 1 39",
+"moves": [
+"f5d3",
+"a6a7",
+"b3b7"
+],
+"theme": "Mat dalam 2",
+"rating": 1241
+},
+{
+"id": "mate2-18",
+"fen": "2Q2b1k/1r2r3/5P2/2P1N3/1P2N3/3P2p1/P4PP1/R1B2K2 w - - 8 38",
+"moves": [
+"c8f8",
+"h8h7",
+"e4g5"
+],
+"theme": "Mat dalam 2",
+"rating": 1250
+},
+{
+"id": "mate2-19",
+"fen": "r5k1/6p1/p3p3/8/2p4Q/BPP3PP/P4R2/5R1K w - - 4 36",
+"moves": [
+"f2f8",
+"a8f8",
+"f1f8"
+],
+"theme": "Mat dalam 2",
+"rating": 1258
+},
+{
+"id": "mate2-20",
+"fen": "R4b1r/2k3pn/5p1p/1P6/3Qp3/5NP1/bP3P1P/1NB1K2R w K - 7 27",
+"moves": [
+"c1f4",
+"f8d6",
+"d4a7"
+],
+"theme": "Mat dalam 2",
+"rating": 1266
+},
+{
+"id": "mate2-21",
+"fen": "1Q3b2/4k3/4pp2/3p2p1/4n1P1/P7/1PK5/7R w - - 4 47",
+"moves": [
+"h1h7",
+"f8g7",
+"h7g7"
+],
+"theme": "Mat dalam 2",
+"rating": 1275
+},
+{
+"id": "mate2-22",
+"fen": "7k/2NB1R2/8/4P1R1/1pp4p/8/2P2K2/8 w - - 0 37",
+"moves": [
+"f7f4",
+"h4h3",
+"f4h4"
+],
+"theme": "Mat dalam 2",
+"rating": 1283
+},
+{
+"id": "mate2-23",
+"fen": "1r1k1b2/1BpbpQ2/3N3p/p2p1pp1/2nP4/2P1P3/PP3PPP/RNB1K2R w KQ - 0 20",
+"moves": [
+"f7f8",
+"d7e8",
+"f8e8"
+],
+"theme": "Mat dalam 2",
+"rating": 1291
+},
+{
+"id": "mate2-24",
+"fen": "8/3R1Qp1/p1k4p/1p2p3/1bp1N1P1/6PK/PP5P/RNB5 w - - 0 25",
+"moves": [
+"f7e6",
+"b4d6",
+"e6d6"
+],
+"theme": "Mat dalam 2",
+"rating": 1300
+},
+{
+"id": "mate3-1",
+"fen": "1rbk1bB1/p7/1p6/3NN3/8/3P4/PPP2PPP/R1B1K2R w KQ - 0 23",
+"moves": [
+"c1g5",
+"f8e7",
+"g5e7",
+"d8e8",
+"g8f7"
+],
+"theme": "Mat dalam 3",
+"rating": 1620
+},
+{
+"id": "mate3-2",
+"fen": "5rk1/p4p2/8/2p2qp1/4r1P1/1P6/P3PP2/RQ3RK1 b - - 0 23",
+"moves": [
+"e4g4",
+"g1h1",
+"g4h4",
+"h1g1",
+"f5g4"
+],
+"theme": "Mat dalam 3",
+"rating": 1640
+},
+{
+"id": "mate3-3",
+"fen": "3kr2r/1p6/pP3p2/P2p2p1/6K1/8/8/5r2 b - - 3 44",
+"moves": [
+"e8e4",
+"g4g3",
+"h8h1",
+"g3g2",
+"e4g4"
+],
+"theme": "Mat dalam 3",
+"rating": 1660
+},
+{
+"id": "mate3-4",
+"fen": "8/1b6/pp1rp1kp/P7/5r1P/6B1/RP3p1K/8 b - - 1 35",
+"moves": [
+"f2f1q",
+"h4h5",
+"g6h5",
+"g3f4",
+"f1g2"
+],
+"theme": "Mat dalam 3",
+"rating": 1680
+},
+{
+"id": "mate3-5",
+"fen": "r7/pbpp2p1/7k/5p1p/Pp5P/4P1P1/1P2KP1R/RNq2B2 b - - 7 35",
+"moves": [
+"b7a6",
+"e2f3",
+"c1c6",
+"f3f4",
+"c6e4"
+],
+"theme": "Mat dalam 3",
+"rating": 1700
+},
+{
+"id": "mate3-6",
+"fen": "1n1r2k1/1Q3p2/p1P2q1p/1N6/5pp1/4P3/PP4BP/1R3K1R b - - 1 25",
+"moves": [
+"f4e3",
+"g2f3",
+"f6f3",
+"f1g1",
+"f3f2"
+],
+"theme": "Mat dalam 3",
+"rating": 1720
+},
+{
+"id": "mate3-7",
+"fen": "1r4k1/5ppp/Rn6/B2pp3/5P2/4P2P/1PP1q1P1/1QK4n b - - 12 32",
+"moves": [
+"e2e3",
+"a5d2",
+"e3g1",
+"d2e1",
+"g1e1"
+],
+"theme": "Mat dalam 3",
+"rating": 1740
+},
+{
+"id": "mate3-8",
+"fen": "8/2Rn3k/p5pp/Pb1Qpp2/4P3/1P2BPP1/6KP/8 w - - 0 40",
+"moves": [
+"d5f7",
+"h7h8",
+"c7c8",
+"d7f8",
+"c8f8"
+],
+"theme": "Mat dalam 3",
+"rating": 1760
+},
+{
+"id": "mate3-9",
+"fen": "5n2/rp2r3/2pp1kp1/p5N1/P1B5/4Q3/1PP3P1/R3K2R w KQ - 3 27",
+"moves": [
+"h1f1",
+"f6g7",
+"e3e7",
+"g7h6",
+"f1h1"
+],
+"theme": "Mat dalam 3",
+"rating": 1780
+},
+{
+"id": "mate3-10",
+"fen": "3Q4/7k/p2p1pp1/1p5b/2pB4/5P2/PP4PR/R1K2B2 w - - 0 38",
+"moves": [
+"h2h5",
+"g6h5",
+"d8f6",
+"h5h4",
+"f6g7"
+],
+"theme": "Mat dalam 3",
+"rating": 1800
+},
+{
+"id": "taktik-1",
+"fen": "2kr2n1/ppp1bpp1/2n5/3p4/6bN/4Q1B1/PPPNPP2/R3KB1q w Q - 2 15",
+"moves": [
+"e3f4",
+"c8b8",
+"f4g4"
+],
+"theme": "Menang materi",
+"rating": 1309
+},
+{
+"id": "taktik-2",
+"fen": "2br4/1p2nkb1/r2q2p1/B2p1pPp/Q2P3N/p3P3/P4PBP/1R3RK1 b - - 0 21",
+"moves": [
+"b7b6",
+"b1b6",
+"a6b6"
+],
+"theme": "Menang materi",
+"rating": 1318
+},
+{
+"id": "taktik-3",
+"fen": "5b2/ppN1p3/6p1/6k1/2p5/2P4P/P4P2/3K4 w - - 3 30",
+"moves": [
+"c7e6",
+"g5f5",
+"e6f8"
+],
+"theme": "Menang materi",
+"rating": 1327
+},
+{
+"id": "taktik-4",
+"fen": "r3b1k1/1p5q/4p1p1/p1Pp2n1/P1P3N1/1P2P1P1/2R3KP/2B2Q2 b - - 0 37",
+"moves": [
+"h7h3",
+"g2g1",
+"h3g4"
+],
+"theme": "Menang materi",
+"rating": 1336
+},
+{
+"id": "taktik-5",
+"fen": "r7/p2bk2p/7p/1p6/4Pp2/3n1P1P/PP4P1/1R1R3K b - - 3 26",
+"moves": [
+"d3f2",
+"h1h2",
+"f2d1"
+],
+"theme": "Menang materi",
+"rating": 1345
+},
+{
+"id": "taktik-6",
+"fen": "4k3/2R5/p3b1N1/1r6/2p1BP2/4nKP1/P3P3/2b5 w - - 14 42",
+"moves": [
+"c7e7",
+"e8d8",
+"e7e6"
+],
+"theme": "Menang materi",
+"rating": 1354
+},
+{
+"id": "taktik-7",
+"fen": "rnb2B2/1q3ppk/p7/3pb3/8/1P2P2p/P4PP1/RN1QR1K1 w - - 0 20",
+"moves": [
+"d1h5",
+"h7g8",
+"h5e5"
+],
+"theme": "Menang materi",
+"rating": 1363
+},
+{
+"id": "taktik-8",
+"fen": "r5kr/2Q5/4p1p1/3p4/pP5q/5B2/R3P2P/2B4K b - - 7 29",
+"moves": [
+"h4f2",
+"c1e3",
+"f2e3"
+],
+"theme": "Menang materi",
+"rating": 1372
+},
+{
+"id": "taktik-9",
+"fen": "r6r/p7/1p1q1P2/2k1p2p/P3B1p1/2P4P/P5PK/2B2R2 w - - 1 37",
+"moves": [
+"c1a3",
+"c5c4",
+"a3d6"
+],
+"theme": "Menang materi",
+"rating": 1381
+},
+{
+"id": "taktik-10",
+"fen": "8/5k1N/4p3/p5pP/5pp1/1P1pB3/P1r2PP1/5KR1 w - - 1 35",
+"moves": [
+"h7g5",
+"f7e7",
+"e3f4"
+],
+"theme": "Menang materi",
+"rating": 1390
+},
+{
+"id": "taktik-11",
+"fen": "r2qkb1r/pp1bpp2/2n2np1/2pp3p/3P4/1NPBPN2/PP3PPP/R1BQK2R b KQkq - 5 8",
+"moves": [
+"c5c4",
+"d3c4",
+"d5c4"
+],
+"theme": "Menang materi",
+"rating": 1400
+},
+{
+"id": "taktik-12",
+"fen": "4r1k1/8/5Bn1/4P3/p1p2NPP/P6R/4KP2/8 b - - 2 39",
+"moves": [
+"g6f4",
+"e2d2",
+"f4h3"
+],
+"theme": "Menang materi",
+"rating": 1409
+},
+{
+"id": "taktik-13",
+"fen": "rn1qkbr1/pQ1b1pp1/4pn1p/2p5/2pP4/2N2NP1/PP2PPBP/R1B1K2R b KQq - 0 9",
+"moves": [
+"d7c6",
+"f3e5",
+"c6b7"
+],
+"theme": "Menang materi",
+"rating": 1418
+},
+{
+"id": "taktik-14",
+"fen": "r7/1kp3p1/1p6/p3N1p1/P1P1N2p/1P5P/6PK/8 b - - 0 36",
+"moves": [
+"a8e8",
+"e5f3",
+"e8e4"
+],
+"theme": "Menang materi",
+"rating": 1427
+},
+{
+"id": "taktik-15",
+"fen": "2k5/5Q2/p2r2p1/1p3p2/1Pp4P/P1N1r3/8/2K5 w - - 15 44",
+"moves": [
+"c3d5",
+"d6d5",
+"f7d5"
+],
+"theme": "Menang materi",
+"rating": 1436
+},
+{
+"id": "taktik-16",
+"fen": "r1b2rk1/pp2ppb1/7p/1q6/1B1nPN2/6P1/PP3PBP/R3QRK1 b - - 0 16",
+"moves": [
+"d4c2",
+"e1d2",
+"c2b4"
+],
+"theme": "Menang materi",
+"rating": 1445
+},
+{
+"id": "taktik-17",
+"fen": "1k1r3r/p1p2pp1/BpP1b3/2b3Bp/8/4P3/PPP3PP/R4RK1 w - - 7 16",
+"moves": [
+"g5d8",
+"c5e3",
+"g1h1"
+],
+"theme": "Menang materi",
+"rating": 1454
+},
+{
+"id": "taktik-18",
+"fen": "rnbqk3/pp2pp1p/2p4p/8/2B3r1/P1P2P2/2P4P/1R1QK2R w Kq - 1 14",
+"moves": [
+"c4f7",
+"e8f7",
+"d1d8"
+],
+"theme": "Menang materi",
+"rating": 1463
+},
+{
+"id": "taktik-19",
+"fen": "r3kb1r/ppnbpB1p/3p2p1/2P5/Q2P4/P1q1PNnP/3N1PP1/1R2K2R b Kk - 0 15",
+"moves": [
+"e8d8",
+"a4d1",
+"g3h1"
+],
+"theme": "Menang materi",
+"rating": 1472
+},
+{
+"id": "taktik-20",
+"fen": "8/5pk1/R5p1/3p1b1p/3P1PP1/b1r4P/2P4N/2RK4 b - - 4 34",
+"moves": [
+"a3c1",
+"g4f5",
+"c1f4"
+],
+"theme": "Menang materi",
+"rating": 1481
+},
+{
+"id": "taktik-21",
+"fen": "r3kb2/pp1N1ppr/n2p3p/8/P3p3/N1P5/1PbB1PPP/R3K2R w KQq - 3 15",
+"moves": [
+"d7f8",
+"e8f8",
+"a3c2"
+],
+"theme": "Menang materi",
+"rating": 1490
+},
+{
+"id": "taktik-22",
+"fen": "3rkn1N/p1p5/1pPqpp2/1P1p3p/3P2p1/4P1P1/P3BK2/RNB5 w - - 1 24",
+"moves": [
+"c1a3",
+"d6a3",
+"b1a3"
+],
+"theme": "Menang materi",
+"rating": 1500
+}
+]
