@@ -49,3 +49,17 @@ jobs:
         with:
           name: chessify-pterodactyl
           path: paket/
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Build Chessify.apk
+        run: bash android/build.sh
+
+      - name: Unggah APK Android
+        uses: actions/upload-artifact@v7
+        with:
+          name: chessify-android
+          path: android/out/Chessify.apk
