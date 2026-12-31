@@ -1,0 +1,46 @@
+name: Build Chessify
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      # Boleh unggah chessify-source.zip saja ke repo; di sini diekstrak otomatis.
+      - name: Ekstrak sumber bila masih berupa zip
+        run: |
+          if [ ! -f Cargo.toml ]; then
+            unzip -o chessify-source.zip -x '.github/*'
+          fi
+
+      - name: Pasang alat build
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          python3 -m venv "$RUNNER_TEMP/zig"
+          "$RUNNER_TEMP/zig/bin/pip" install ziglang cargo-zigbuild
+          echo "$RUNNER_TEMP/zig/bin" >> "$GITHUB_PATH"
+
+      - name: Build (glibc 2.17, cocok untuk image Pterodactyl)
+        run: cargo zigbuild --release --target x86_64-unknown-linux-gnu.2.17
+
+      - name: Susun paket Pterodactyl
+        run: |
+          mkdir -p paket/music
+          cp target/x86_64-unknown-linux-gnu/release/chessify paket/chessify-linux-x86_64
+          cp start.sh config.env PANDUAN.md paket/
+          cp -r pterodactyl paket/
+          cp -r music/. paket/music/
+
+      - name: Unggah hasil build
+        uses: actions/upload-artifact@v7
+        with:
+          name: chessify-pterodactyl
+          path: paket/
