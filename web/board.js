@@ -11,15 +11,19 @@ const SHAPES = {
 
 function pieceSVG(ch) {
   const white = ch === ch.toUpperCase();
-  const fill = white ? '#f8f6f0' : '#2c2a27';
-  const shade = white ? '#dfd9cc' : '#1b1a18';
-  const edge = white ? '#24221f' : '#141311';
-  const det = white ? '#625b50' : '#a8a298';
+  const gid = white ? 'pwg' : 'pbg';
+  const g1 = white ? '#ffffff' : '#524e48';
+  const g2 = white ? '#f1ede4' : '#2d2b28';
+  const g3 = white ? '#d4ccbc' : '#161513';
+  const shade = white ? '#cfc6b5' : '#141311';
+  const edge = white ? '#24221f' : '#100f0e';
+  const det = white ? '#6a6256' : '#b2aba0';
+  const rim = white ? '#ffffff' : 'rgba(255,255,255,0.22)';
   const body = SHAPES[ch.toLowerCase()]
     .replace(/class="ln"/g, `fill="none" stroke="${det}" stroke-width="3.2" stroke-linecap="round"`)
     .replace(/class="hi"/g, `fill="none" stroke="${det}" stroke-width="2.6" stroke-linecap="round"`)
     .replace(/class="eye"/g, `fill="${det}" stroke="none"`);
-  return `<svg viewBox="0 0 100 100"><g stroke="${edge}" stroke-width="3.2" stroke-linejoin="round"><g fill="${fill}">${body}</g><path d="M27 75h46l4 6v9H23v-9z" fill="${shade}"/><path d="M27 75h46" stroke="${det}" stroke-width="2.4" fill="none"/></g></svg>`;
+  return `<svg viewBox="0 0 100 100"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${g1}"/><stop offset=".55" stop-color="${g2}"/><stop offset="1" stop-color="${g3}"/></linearGradient></defs><g stroke="${edge}" stroke-width="3.1" stroke-linejoin="round"><g fill="url(#${gid})">${body}</g><path d="M27 75h46l4 6v9H23v-9z" fill="${shade}"/><path d="M27 75h46" stroke="${det}" stroke-width="2.2" fill="none"/><path d="M26 81h48" stroke="${rim}" stroke-width="1.6" fill="none"/></g></svg>`;
 }
 
 const Sound = (() => {
